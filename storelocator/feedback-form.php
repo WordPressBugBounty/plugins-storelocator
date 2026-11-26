@@ -6,25 +6,25 @@
 
 function storelocator_add_feedback_form()
 {
-    $contact_support_template = __('Need help? We are ready to answer your questions. <a href="https://chatbot.page/storelocator/" target="_blank">Contact Support</a>');
+    $contact_support_template = __('Need help? We are ready to answer your questions. <a href="https://chatbot.page/storelocator/" target="_blank">Contact Support</a>', 'storelocator');
 
     $reasons = array(
         array(
             'id'                => 'NOT_WORKING',
-            'text'              => __('The plugin is not working'),
+            'text'              => __('The plugin is not working', 'storelocator'),
             'input_type'        => 'textarea',
-            'input_placeholder' => esc_attr__("Kindly share what didn't work so we can fix it in future updates."),
+            'input_placeholder' => esc_attr__("Kindly share what didn't work so we can fix it in future updates.", 'storelocator'),
         ),
         array(
             'id'                => 'SUDDENLY_STOPPED_WORKING',
-            'text'              => __('The plugin suddenly stopped working'),
+            'text'              => __('The plugin suddenly stopped working', 'storelocator'),
             'input_type'        => '',
             'input_placeholder' => '',
             'internal_message'  => $contact_support_template,
         ),
         array(
             'id'                => 'BROKE_MY_SITE',
-            'text'              => __('The plugin broke my site'),
+            'text'              => __('The plugin broke my site', 'storelocator'),
             'input_type'        => '',
             'input_placeholder' => '',
             'internal_message'  => $contact_support_template,
@@ -32,32 +32,32 @@ function storelocator_add_feedback_form()
         ),
         array(
             'id'                => 'COULDNT_MAKE_IT_WORK',
-            'text'              => __("I couldn't understand how to get it work"),
+            'text'              => __("I couldn't understand how to get it work", 'storelocator'),
             'input_type'        => '',
             'input_placeholder' => '',
             'internal_message'  => $contact_support_template,
         ),
         array(
             'id'                => 'FOUND_A_BETTER_PLUGIN',
-            'text'              => __('I found a better plugin'),
+            'text'              => __('I found a better plugin', 'storelocator'),
             'input_type'        => 'textarea',
-            'input_placeholder' => esc_attr__('Can you please name the plugin and why you liked that it more?'),
+            'input_placeholder' => esc_attr__('Can you please name the plugin and why you liked that it more?', 'storelocator'),
         ),
         array(
             'id'                => 'GREAT_BUT_NEED_SPECIFIC_FEATURE',
-            'text'              => __('The plugin is great, but I need a specific feature'),
+            'text'              => __('The plugin is great, but I need a specific feature', 'storelocator'),
             'input_type'        => 'textarea',
-            'input_placeholder' =>  esc_attr__('Can you share more details on the missing feature?'),
+            'input_placeholder' =>  esc_attr__('Can you share more details on the missing feature?', 'storelocator'),
         ),
         array(
             'id'                => 'TEMPORARY_DEACTIVATION',
-            'text'              => __("It's a temporary deactivation, I'm just debugging an issue"),
+            'text'              => __("It's a temporary deactivation, I'm just debugging an issue", 'storelocator'),
             'input_type'        => '',
             'input_placeholder' => '',
         ),
         array(
             'id'                => 'OTHER',
-            'text'              => __('Other'),
+            'text'              => __('Other', 'storelocator'),
             'input_type'        => 'textarea',
             'input_placeholder' => '',
         ),
@@ -135,7 +135,7 @@ function storelocator_add_feedback_form()
             storelocatorModalRegisterEventHandlers();
             
             function storelocatorModalRegisterEventHandlers() {
-                \$deactivateLink.click( function( evt ) {
+                \$deactivateLink.on( 'click', function( evt ) {
                     evt.preventDefault();
 
                     /* Display the dialog box.*/
@@ -206,7 +206,7 @@ function storelocator_add_feedback_form()
                             },
                             beforeSend: function() {
                                 _parent.find( '.storelocator-modal-footer .button' ).addClass( 'disabled' );
-                                _parent.find( '.storelocator-modal-footer .button-secondary' ).text( '" . __('Processing') . "' + '...' );
+                                _parent.find( '.storelocator-modal-footer .button-secondary' ).text( '" . __('Processing', 'storelocator') . "' + '...' );
                             },
                             complete  : function( message ) {
                                 /* Do not show the dialog box, deactivate the plugin. */
@@ -235,7 +235,7 @@ function storelocator_add_feedback_form()
 
                     \$modal.find( '.storelocator-modal-reason-input' ).remove();
                     \$modal.find( '.storelocator-modal-internal-message' ).hide();
-                    \$modal.find( '.storelocator-modal-button-deactivate' ).text( '" . __('Submit and Deactivate') . "' );
+                    \$modal.find( '.storelocator-modal-button-deactivate' ).text( '" . __('Submit and Deactivate', 'storelocator') . "' );
 
                     storelocatorModalEnableDeactivateButton();
 
@@ -247,10 +247,10 @@ function storelocator_add_feedback_form()
                         var reasonInputHtml = '<div class=\"storelocator-modal-reason-input\"><span class=\"message\"></span>' + ( ( 'textfield' === _parent.data( 'input-type' ) ) ? '<input type=\"text\" />' : '<textarea rows=\"5\" maxlength=\"200\"></textarea>' ) + '</div>';
 
                         _parent.append( $( reasonInputHtml ) );
-                        _parent.find( 'input, textarea' ).attr( 'placeholder', _parent.data( 'input-placeholder' ) ).focus();
+                        _parent.find( 'input, textarea' ).attr( 'placeholder', _parent.data( 'input-placeholder' ) ).trigger( 'focus' );
 
                         if ( storelocatorModalIsReasonSelected( 'OTHER' ) ) {
-                            \$modal.find( '.message' ).text( '" . __('Please tell us the reason so we can improve it.') . "' ).show();
+                            \$modal.find( '.message' ).text( '" . __('Please tell us the reason so we can improve it.', 'storelocator') . "' ).show();
                         }
                     }
                 });
@@ -315,7 +315,7 @@ function storelocator_add_feedback_form()
             function storelocatorModalShowPanel() {
                 \$modal.find( '.storelocator-modal-panel' ).addClass( 'active' );
                 /* Update the deactivate button's text */
-                \$modal.find( '.storelocator-modal-button-deactivate' ).text( '" . __('Skip and Deactivate') . "' );
+                \$modal.find( '.storelocator-modal-button-deactivate' ).text( '" . __('Skip and Deactivate', 'storelocator') . "' );
             }
         })(jQuery);";
     wp_register_script('storelocator-deactivation-form', '', array('jquery'), false, true);

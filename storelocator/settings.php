@@ -1,5 +1,5 @@
 <style>
-    .storelocator-settings-page * {
+    .storelocator-settings-page *:not([type="radio"]) {
         border-radius: 0 !important;
         box-sizing: border-box;
     }
@@ -24,21 +24,21 @@
 </style>
 <div class="wrap storelocator-settings-page" style="display:flex;flex-direction:column;gap:20px;">
     <div style="border-bottom:1px solid lightgray;" class="header">
-        <a href="https://locatestore.com" class="logo"><img src="<?php echo (STLR_DIR_URL . 'storelocator-logo.png'); ?>" width="150px" alt="Storelocator logo" style="margin:20px 0px;" /></a>
+        <a href="https://locatestore.com" class="logo"><img src="<?php echo esc_url(STLR_DIR_URL . 'storelocator-logo.png'); ?>" width="150px" alt="Locatestore logo" style="margin:20px 0px;" /></a>
 
     </div>
     <div style="display:flex;justify-content:space-between;">
         <div class="left-bar" style="width:70%;margin-right:10px">
             <div>
 
-                <?php if (get_option("storelocator_url") && get_option("storelocator_path")) { ?><div style="background-color:#00FF0010;padding:10px 20px;margin-bottom:10px;border:1px solid #00FF00;"><?php echo __("✅ Your Store Locator page is active at "); ?> <code><?php echo esc_html(get_site_url() . "/" . get_option("storelocator_path")); ?></code> <a href="<?php echo esc_url(get_site_url() . "/" . get_option("storelocator_path")); ?>" target="_blank" rel="noreferrer"><?php echo esc_html__("Visit page"); ?></a></div>
+                <?php if (get_option("storelocator_url") && get_option("storelocator_path")) { ?><div style="background-color:#00FF0010;padding:10px 20px;margin-bottom:10px;border:1px solid #00FF00;"><?php echo esc_html__("✅ Your Store Locator page is active at ", 'storelocator'); ?> <code><?php echo esc_html(get_site_url() . "/" . get_option("storelocator_path")); ?></code> <a href="<?php echo esc_url(get_site_url() . "/" . get_option("storelocator_path")); ?>" target="_blank" rel="noreferrer"><?php echo esc_html__("Visit page", 'storelocator'); ?></a></div>
                 <?php } else { ?>
-                    <div style="background-color:#FFA50010;padding:10px 20px;margin-bottom:10px;border:1px solid #FFA500;"><?php echo __("Don't have a Store Locator URL ?<a href='https://locatestore.com/#howto' target='_blank' rel='noreferrer'> Learn how to set one up using our addon</a>") ?></div>
+                    <div style="background-color:#FFA50010;padding:10px 20px;margin-bottom:10px;border:1px solid #FFA500;"><?php esc_html_e("Don't have a store locator URL?", 'storelocator'); ?> <a href="https://locatestore.com/#howto" target="_blank" rel="noreferrer"><?php esc_html_e('Learn how to set one up with our add-on', 'storelocator'); ?></a></div>
                 <?php } ?>
             </div>
             <?php if (count($errors) > 0) { ?>
                 <div style="background-color:#ffe5e5;padding:10px 20px;margin-bottom:10px;border:1px solid red;">
-                    <h4 style="margin:0;box-shadow:none"><?php echo __('Error ⚠️') ?></h4>
+                    <h4 style="margin:0;box-shadow:none"><?php echo esc_html__('Error ⚠️', 'storelocator') ?></h4>
 
                     <ul>
                         <?php
@@ -49,7 +49,7 @@
                 </div>
             <?php } ?>
             <div style="background-color:white;margin-bottom:10px;">
-                <h4 style="margin:0;padding:10px 20px;cursor:pointer;" id="generate-page-item"><?php echo __('Set up a new Store Locator page 🚀'); ?></h4>
+                <h4 style="margin:0;padding:10px 20px;cursor:pointer;" id="generate-page-item"><?php echo esc_html__('Set up a new Store Locator page 🚀', 'storelocator'); ?></h4>
 
                 <form action="options.php" method="post" id="generate-page-form" style="display:none;padding:0px 0px 10px 0px; border-top:1px solid lightgray;margin:0px 20px;">
 
@@ -61,11 +61,11 @@
                 </form>
             </div>
             <div style="background-color:white;margin-bottom:10px;">
-                <h4 style="margin:0;padding:10px 20px;cursor:pointer;" id="embed-storelocator-item"><?php echo __('Add Store Locator to an existing page / post 📝'); ?></h4>
+                <h4 style="margin:0;padding:10px 20px;cursor:pointer;" id="embed-storelocator-item"><?php echo esc_html__('Add Store Locator to an existing page / post 📝', 'storelocator'); ?></h4>
 
                 <div id="embed-storelocator-form" style="display:none;padding:10px 0px 20px 0px; border-top:1px solid lightgray;margin:0px 20px;">
 
-                    <div><?php echo __('Generate your shortcode and paste it into a page / post to embed your Store Locator.'); ?> </div>
+                    <div><?php echo esc_html__('Generate your shortcode and paste it into a page / post to embed your Store Locator.', 'storelocator'); ?> </div>
                     <div>
                         <table class="form-table">
                             <tbody>
@@ -83,10 +83,10 @@
                         </table>
                         <div id="embed-storelocator-info" style="display:none">
                             <code id="shortcode-container"><span id="shortcode-val"></span></code>
-                            <div class="button" onclick="<?php echo esc_js('storelocatorHandleCopyShortcode()'); ?>"><?php echo __('Copy'); ?></div>
+                            <div class="button" onclick="<?php echo esc_js('storelocatorHandleCopyShortcode()'); ?>"><?php echo esc_html__('Copy', 'storelocator'); ?></div>
 
                         </div>
-                        <div id="copied-message" style="display:none;margin:5px 10px 0px 10px;justify-content:center;align-items:center;"><span><?php echo __('Copied'); ?></span></div>
+                        <div id="copied-message" style="display:none;margin:5px 10px 0px 10px;justify-content:center;align-items:center;"><span><?php echo esc_html__('Copied', 'storelocator'); ?></span></div>
                         <div id="validation-error-message" style="display:none;color:red;">
                             Invalid Store Locator URL. Please enter a valid URL of the form <code style="color:black;">https://locatestore.com/&lt;id&gt;</code>
                         </div>
@@ -112,11 +112,11 @@
                 </div>
             </div>
             <div style="background-color:white;padding:20px;">
-                <h4 style="margin:0;"><?php echo __("Let's be friends 👍"); ?></h4>
+                <h4 style="margin:0;"><?php echo esc_html__("Let's be friends 👍", 'storelocator'); ?></h4>
                 <div>
                     <p>
-                        <a href="<?php echo esc_url("https://www.youtube.com/c/NoCodeSchool?sub_confirmation=1"); ?>" target="_blank" class="button" style="border-radius:0;"><?php echo __('Subscribe on YouTube'); ?></a>
-                        <a href="<?php echo esc_url("https://twitter.com/microdotcompany"); ?>" target="_blank" class="button" style="border-radius:0;"><?php echo __('Follow on Twitter'); ?></a>
+                        <a href="<?php echo esc_url("https://www.youtube.com/c/NoCodeSchool?sub_confirmation=1"); ?>" target="_blank" class="button" style="border-radius:0;"><?php echo esc_html__('Subscribe on YouTube', 'storelocator'); ?></a>
+                        <a href="<?php echo esc_url("https://twitter.com/microdotcompany"); ?>" target="_blank" class="button" style="border-radius:0;"><?php echo esc_html__('Follow on Twitter', 'storelocator'); ?></a>
                     </p>
                 </div>
             </div>

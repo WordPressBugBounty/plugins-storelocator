@@ -2,12 +2,16 @@
 
 /**
  * Plugin Name: Store Locator
- * Version: 1.2.2
+ * Version: 1.2.3
  * Plugin URI: https://locatestore.com/
- * Description: Create a store locator for your website in minutes. Add all the store locations in google sheets and embed map on your website. There is no coding involved here.
- * Author: Micro.company
+ * Description: Create a store locator map from Google Sheets and embed it on your website. No coding needed.
+ * Author: Microcompany
  * Author URI: https://micro.company/
+ * Text Domain: storelocator
+ * Requires at least: 4.5
+ * Requires PHP: 5.6
  * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 /**
@@ -21,7 +25,7 @@ if (!defined('ABSPATH')) {
 
 $storelocator_active_plugin = [];
 $base = plugin_basename(__FILE__);
-$wp_plugins_dir = defined('WP_PLUGIN_DIR') ? WP_PLUGIN_DIR : $wp_content_dir . '/plugins';
+$wp_plugins_dir = defined('WP_PLUGIN_DIR') ? WP_PLUGIN_DIR : WP_CONTENT_DIR . '/plugins';
 if (is_admin()) {
     if (!function_exists('get_plugin_data')) {
         require_once(ABSPATH . 'wp-admin/includes/plugin.php');
@@ -53,8 +57,9 @@ add_filter(
 
 function storelocator_activation_redirect($plugin)
 {
-    if ($plugin == plugin_basename(__FILE__)) {
-        exit(wp_redirect(admin_url('admin.php?page=storelocator')));
+    if ($plugin == plugin_basename(__FILE__) && isset($_GET['action']) && 'activate' === $_GET['action']) {
+        wp_safe_redirect(admin_url('admin.php?page=storelocator'));
+        exit;
     }
 }
 add_action(
@@ -72,8 +77,10 @@ function storelocator_getting_started_notice()
     /* Check that the user hasn't already clicked to ignore the message */
     if (!get_user_meta($user_id, 'storelocator_getting_started_notice') && !(isset($_GET['page']) && $_GET['page'] == 'storelocator')) {
 
-        printf(__('<div class="notice" style="display: flex;flex-direction:column;gap:10px;padding:20px;">
-        <a href="https://locatestore.com" class="logo" ><img src="%2$s" width="150px"   alt="Storelocator logo"/></a>
+        echo wp_kses_post(sprintf(
+        /* translators: %1$s: dismiss link, %2$s: logo image URL */
+        __('<div class="notice" style="display: flex;flex-direction:column;gap:10px;padding:20px;">
+        <a href="https://locatestore.com" class="logo" ><img src="%2$s" width="150px"   alt="Locatestore logo"/></a>
         <div>
             <h4 style="margin: 0;">Getting started with your Store Locator 🚀</h4>
         
@@ -84,7 +91,7 @@ function storelocator_getting_started_notice()
             </ol>
         </div>
         <a href="%1$s">Dismiss</a>
-    </div>'), '?storelocator_notice_ignore=1',STLR_DIR_URL . "storelocator-logo.png");
+    </div>', 'storelocator'), esc_url('?storelocator_notice_ignore=1'), esc_url(STLR_DIR_URL . "storelocator-logo.png")));
     }
 }
 add_action('admin_notices', 'storelocator_getting_started_notice');
@@ -118,7 +125,7 @@ function storelocator_embed_shortcode($atts)
         // add source = wp
         return '<iframe src="' . esc_url("https://locatestore.com/" . $id . "?source=wordpress") . '"  allow="geolocation" width="' . esc_attr($width) . '" height="' . esc_attr($height) . '" frameBorder="0" allowfullscreen style="width:100% !important;max-width:100% !important;margin:10px;"></iframe>';
     } else {
-        return "⚠ Please enter a valid storelocator id.";
+        return esc_html__('Please enter a valid store locator ID.', 'storelocator');
     }
 }
 add_shortcode('storelocator', 'storelocator_embed_shortcode');
@@ -171,8 +178,8 @@ function storelocator_add_menu()
 {
 
     add_menu_page(
-        'StoreLocator', // page <title>Title</title>
-        'StoreLocator', // menu link text
+        'Store Locator by Locatestore', // page <title>Title</title>
+        'Store Locator', // menu link text
         'manage_options', // capability to access the page
         'storelocator', // page URL slug
         'storelocator_settings_template', // callback function /w content
@@ -263,27 +270,12 @@ function storelocator_path_callback()
     $storelocator_path = get_option('storelocator_path_input');
 
 ?> <div style="display:flex;flex-wrap:wrap;"> <code style="display:flex;flex-direction:column;justify-content:center;border:1px solid gray;border-right:0;margin:0;">
-            <div><?php echo get_site_url(); ?>/</div>
+            <div><?php echo esc_url(get_site_url()); ?>/</div>
         </code>
         <input name="storelocator_path_input" class="regular-text" id="storelocator_path_input" type="text" style="max-width:147px;margin:0;" placeholder="storelocator" value="<?php echo esc_attr(get_option('storelocator_path_input') === false ? 'storelocator' : get_option('storelocator_path_input'));  ?>" />
     </div>
 <?php
 }
-
-// For reset. Will be removed in production.
-
-function storelocator_reset_handler()
-{
-    delete_option('storelocator_path_input');
-    delete_option('storelocator_url_input');
-    delete_option('storelocator_url');
-    delete_option('storelocator_path');
-    wp_die();
-}
-add_action('wp_ajax_reset', 'storelocatorreset_handler');
-
-
-
 
 function storelocator_admin_enqueue_scripts()
 {

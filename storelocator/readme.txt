@@ -1,13 +1,14 @@
 === Store Locator for WordPress📍 ===
-Contributors: Micro.company
-Tags: Store Locator, Google Maps, Business Locations, Store Finder, Maps, Map markers
-Requires at least: 4.5.0
-Tested up to: 7.0
-Stable tag: 1.2.2
+Contributors: microcompany
+Tags: store locator, store finder, dealer locator, location finder, google sheets
+Requires at least: 4.5
+Tested up to: 7.2
+Requires PHP: 5.6
+Stable tag: 1.2.3
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
- 
-Create a store locator for your website in minutes. Add all the store locations in google sheets and embed map on your website. There is no coding involved here. 
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Create a store locator map from Google Sheets in minutes. Customers search by location, filter stores and get directions. No coding.
 
 == Description ==
 
@@ -273,6 +274,12 @@ You may add more columns in the Google sheet and specify these new columns under
 = 1.2.2 =
 * Security: Added nonce verification and capability checks to the uninstall feedback handler.
 
+= 1.2.3 =
+* Support for WordPress 7.2
+* Remove an unused AJAX handler
+* Prepare the deactivation dialog for jQuery 4
+* Fix translations and escaping on the settings page
+
 == Upgrade Notice ==
 
 = 1.0.0 =
@@ -326,3 +333,6 @@ You may add more columns in the Google sheet and specify these new columns under
 
 = 1.2.2 =
 * Security update. Upgrade recommended.
+
+= 1.2.3 =
+* Support for WordPress 7.2 and bug fixes.
