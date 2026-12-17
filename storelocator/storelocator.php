@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name: Store Locator
- * Version: 1.2.3
+ * Version: 1.2.4
  * Plugin URI: https://locatestore.com/
  * Description: Create a store locator map from Google Sheets and embed it on your website. No coding needed.
  * Author: Microcompany
@@ -38,7 +38,7 @@ define('STLR_DIR_URL', plugin_dir_url(__FILE__));
 
 function storelocator_settings_link($links)
 {
-    $settings_link = '<a href="options-general.php?page=storelocator">Settings</a>';
+    $settings_link = '<a href="admin.php?page=storelocator">Settings</a>';
     $support_link = '<a href="https://reach.at/storelocator" target="_blank">Support</a>';
 
     array_push($links, $settings_link);
@@ -82,12 +82,12 @@ function storelocator_getting_started_notice()
         __('<div class="notice" style="display: flex;flex-direction:column;gap:10px;padding:20px;">
         <a href="https://locatestore.com" class="logo" ><img src="%2$s" width="150px"   alt="Locatestore logo"/></a>
         <div>
-            <h4 style="margin: 0;">Getting started with your Store Locator 🚀</h4>
+            <h4 style="margin: 0;">Add your store locator in 3 steps</h4>
         
             <ol>
-                <li>Install the <a href="https://workspace.google.com/marketplace/app/store_locator/734551689349" target="_blank" rel="noreferrer">Google marketplace addon.</a></li>
-                <li><a href="https://sheets.new" target="_blank" rel="noreferrer">Create a new Google Sheet</a> and go to <em>Extensions > Store Locator > Get started</em>.</li>
-                <li>Copy the Store Locator URL / shortcode and visit <a href="options-general.php?page=storelocator">plugin settings</a>.</li>
+                <li><a href="https://dashboard.locatestore.com/" target="_blank" rel="noreferrer">Create your free map</a> with your Google account. You get a Google Sheet for your stores.</li>
+                <li>Add your stores to the Sheet, one per row.</li>
+                <li>Copy your Store Locator URL and paste it in the <a href="admin.php?page=storelocator">plugin settings</a>.</li>
             </ol>
         </div>
         <a href="%1$s">Dismiss</a>
@@ -334,6 +334,8 @@ function storelocator_submit_uninstall_reason_action()
             'method'  => 'POST',
             'body'    => $options,
             'timeout' => 15,
+            // WordPress puts the site address in its default user agent.
+            'user-agent' => $is_anonymous ? 'Store Locator plugin' : 'WordPress/' . $wp_version . '; ' . get_site_url(),
         )
     );
     exit;

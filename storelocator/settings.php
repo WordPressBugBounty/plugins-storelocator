@@ -33,7 +33,7 @@
 
                 <?php if (get_option("storelocator_url") && get_option("storelocator_path")) { ?><div style="background-color:#00FF0010;padding:10px 20px;margin-bottom:10px;border:1px solid #00FF00;"><?php echo esc_html__("✅ Your Store Locator page is active at ", 'storelocator'); ?> <code><?php echo esc_html(get_site_url() . "/" . get_option("storelocator_path")); ?></code> <a href="<?php echo esc_url(get_site_url() . "/" . get_option("storelocator_path")); ?>" target="_blank" rel="noreferrer"><?php echo esc_html__("Visit page", 'storelocator'); ?></a></div>
                 <?php } else { ?>
-                    <div style="background-color:#FFA50010;padding:10px 20px;margin-bottom:10px;border:1px solid #FFA500;"><?php esc_html_e("Don't have a store locator URL?", 'storelocator'); ?> <a href="https://locatestore.com/#howto" target="_blank" rel="noreferrer"><?php esc_html_e('Learn how to set one up with our add-on', 'storelocator'); ?></a></div>
+                    <div style="background-color:#FFA50010;padding:10px 20px;margin-bottom:10px;border:1px solid #FFA500;"><?php esc_html_e("Don't have a store locator URL?", 'storelocator'); ?> <a href="https://dashboard.locatestore.com/" target="_blank" rel="noreferrer"><?php esc_html_e('Create a free map', 'storelocator'); ?></a></div>
                 <?php } ?>
             </div>
             <?php if (count($errors) > 0) { ?>
